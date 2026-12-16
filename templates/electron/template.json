@@ -4,8 +4,13 @@
     "icons_paths": ["icons"],
     "build_commands": [
         "npm install",
-        "npm run build:linux",
-        "npm run build:win",
-        "npm run build:mac"
+
+        "npm run build:linux:x64",
+        "npm run build:win:x64",
+        "npm run build:mac:x64",
+
+        "npm run build:linux:arm64",
+        "npm run build:win:arm64",
+        "npm run build:mac:arm64"
     ]
 }
