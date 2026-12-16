@@ -23,6 +23,7 @@ argsparser.add_argument("--package-id", default="com.justwebpackager.example")
 argsparser.add_argument("--package-version", default="1.0.0")
 
 argsparser.add_argument("--app-name", default="Justwebpackager Example")
+argsparser.add_argument("--app-icon")
 
 argsparser.add_argument("--disable-web-security", type=bool, default=True)
 argsparser.add_argument("--session-temp", type=bool, default=False)
