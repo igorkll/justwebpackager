@@ -2,6 +2,8 @@
 import argparse
 import os
 import sys
+import shutil
+import json
 
 # --------------------------------------- parsing cli arguments
 
@@ -10,13 +12,15 @@ argsparser = argparse.ArgumentParser(
     description="it simply packages the web application from the folder containing index.html into a native package"
 )
 
-argsparser.add_argument("input")
+argsparser.add_argument("web_dir")
 argsparser.add_argument("-o", "--output-sources", default="output_sources")
 argsparser.add_argument("-b", "--output-builds", default="output_builds")
 argsparser.add_argument("-t", "--template", default="electron")
 argsparser.add_argument("--templates-dir")
 
 argsparser.add_argument("--disable-web-security", type=bool, default=True)
+argsparser.add_argument("--session-temp", type=bool, default=False)
+argsparser.add_argument("--node-integration", type=bool, default=False)
 
 args = argsparser.parse_args()
 
@@ -53,4 +57,14 @@ print(f"current template dir: {current_template_dir}")
 sources_dir = os.path.join(args.output_sources, current_template_name)
 os.makedirs(sources_dir, exist_ok=True)
 
+if os.path.isdir(sources_dir):
+    shutil.rmtree(sources_dir)
+shutil.copytree(current_template_dir, sources_dir)
 
+template_json_path = os.path.join(sources_dir, "template.json")
+with open(template_json_path, 'r', encoding='utf-8') as f:
+    template_json = json.load(f)
+
+web_dir = os.path.join(sources_dir, template_json["web_dir"])
+print(f"web dir: {web_dir}")
+shutil.copytree(args.web_dir, web_dir)
