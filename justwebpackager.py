@@ -18,6 +18,12 @@ argsparser.add_argument("-b", "--output-builds", default="output_builds")
 argsparser.add_argument("-t", "--template", default="electron")
 argsparser.add_argument("--templates-dir")
 
+argsparser.add_argument("--package-name", default="justwebpackager_example")
+argsparser.add_argument("--package-id", default="com.justwebpackager.example")
+argsparser.add_argument("--package-version", default="1.0.0")
+
+argsparser.add_argument("--app-name", default="Justwebpackager Example")
+
 argsparser.add_argument("--disable-web-security", type=bool, default=True)
 argsparser.add_argument("--session-temp", type=bool, default=False)
 argsparser.add_argument("--node-integration", type=bool, default=False)

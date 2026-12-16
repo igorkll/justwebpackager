@@ -1,3 +1,5 @@
 {
-    "web_dir": "web_dir"
+    "web_dir": "web_dir",
+    "builds_dir": ".build",
+    "icons_paths": ["icons"]
 }
