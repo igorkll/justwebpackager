@@ -35,6 +35,14 @@ argsparser.add_argument("--height", type=int, default=600)
 
 args = argsparser.parse_args()
 
+# ---------------------------------------
+
+def remove_path(path):
+    if os.path.isdir(path) and not os.path.islink(path):
+        shutil.rmtree(path)
+    elif os.path.exists(path) or os.path.islink(path):
+        os.remove(path)
+
 # --------------------------------------- show warnings
 
 if args.node_integration:
@@ -42,8 +50,11 @@ if args.node_integration:
 
 # --------------------------------------- templates directory
 
+script_dir = os.path.dirname(os.path.abspath(__file__))
+
 templates_dir_1 = "templates"
-templates_dir_2 = "/opt/justwebpackager/templates"
+templates_dir_2 = os.path.join(script_dir, "templates")
+templates_dir_3 = "/opt/justwebpackager/templates"
 
 if args.templates_dir:
     templates_dir = args.templates_dir
@@ -54,6 +65,8 @@ elif os.path.isdir(templates_dir_1):
     templates_dir = templates_dir_1
 elif os.path.isdir(templates_dir_2):
     templates_dir = templates_dir_2
+elif os.path.isdir(templates_dir_3):
+    templates_dir = templates_dir_3
 else:
     print("'templates' directory not found. you can specify it explicitly using '--templates-dir'", file=sys.stderr)
     sys.exit(1)
@@ -71,8 +84,7 @@ print(f"current template dir: {current_template_dir}")
 # --------------------------------------- generate sources
 
 sources_dir = os.path.join(args.output_sources, current_template_name)
-if os.path.isdir(sources_dir):
-    shutil.rmtree(sources_dir)
+remove_path(sources_dir)
 shutil.copytree(current_template_dir, sources_dir)
 
 template_json_path = os.path.join(sources_dir, "template.json")
@@ -81,4 +93,10 @@ with open(template_json_path, 'r', encoding='utf-8') as f:
 
 web_dir = os.path.join(sources_dir, template_json["web_dir"])
 print(f"web dir: {web_dir}")
+remove_path(web_dir)
+
+if not os.path.isdir(args.web_dir):
+    print(f"web_dir not found: {args.web_dir}", file=sys.stderr)
+    sys.exit(1)
+
 shutil.copytree(args.web_dir, web_dir)
