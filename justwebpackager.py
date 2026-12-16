@@ -43,7 +43,11 @@ def remove_path(path):
     elif os.path.exists(path) or os.path.islink(path):
         os.remove(path)
 
-# --------------------------------------- show warnings
+# --------------------------------------- show errors/warnings
+
+if not os.path.isdir(args.web_dir):
+    print(f"web_dir not found: {args.web_dir}", file=sys.stderr)
+    sys.exit(1)
 
 if args.node_integration:
     print("WARNING: the dangerous flag --node-integration gives your web application access to the system in the electron template")
@@ -94,9 +98,5 @@ with open(template_json_path, 'r', encoding='utf-8') as f:
 web_dir = os.path.join(sources_dir, template_json["web_dir"])
 print(f"web dir: {web_dir}")
 remove_path(web_dir)
-
-if not os.path.isdir(args.web_dir):
-    print(f"web_dir not found: {args.web_dir}", file=sys.stderr)
-    sys.exit(1)
 
 shutil.copytree(args.web_dir, web_dir)
