@@ -31,6 +31,11 @@ argsparser.add_argument("--node-integration", type=bool, default=False)
 
 args = argsparser.parse_args()
 
+# --------------------------------------- show warnings
+
+if aegs.node_integration:
+    print("WARNING: the dangerous flag --node-integration gives your web application access to the system in the electron template")
+
 # --------------------------------------- templates directory
 
 templates_dir_1 = "templates"
