@@ -22,6 +22,9 @@
     "icon": "icons",
     "directories": {
       "output": ".build" 
+    },
+    "linux": {
+      "target": ["AppImage", "flatpak", "deb"]
     }
   }
 }
