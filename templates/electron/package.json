@@ -19,15 +19,14 @@
   "scripts": {
     "start": "electron .",
 
-    "build:linux": "electron-builder --linux",
-    "build:win": "electron-builder --win",
-    "build:mac": "electron-builder --mac"
+    "build:linux": "electron-builder --linux --x64 || electron-builder --linux --arm64",
+    "build:win": "electron-builder --win --x64 || electron-builder --win --arm64",
+    "build:mac": "electron-builder --mac --x64 || electron-builder --mac --arm64"
   },
 
   "build": {
     "appId": "com.justwebpackager.example",
     "icon": "icons",
-    "afterPack": "afterPack.js",
     "directories": {
       "output": ".build"
     },
@@ -36,22 +35,13 @@
     },
     "linux": {
       "artifactName": "${productName}-${version}-${os}-${arch}.${ext}",
-      "target": [
-        { "target": "AppImage", "arch": ["x64", "arm64"] },
-        { "target": "flatpak", "arch": ["x64", "arm64"] },
-        { "target": "deb", "arch": ["x64", "arm64"] }
-      ]
+      "target": ["AppImage", "flatpak", "deb"]
     },
     "win": {
-      "target": [
-        { "target": "nsis", "arch": ["x64", "arm64"] },
-        { "target": "portable", "arch": ["x64", "arm64"] }
-      ]
+      "target": ["nsis", "portable"]
     },
     "mac": {
-      "target": [
-        { "target": "dmg", "arch": ["x64", "arm64"] }
-      ]
+      "target": ["dmg"]
     }
   }
 }
