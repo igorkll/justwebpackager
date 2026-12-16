@@ -25,15 +25,19 @@ argsparser.add_argument("--package-version", default="1.0.0")
 argsparser.add_argument("--app-name", default="Justwebpackager Example")
 argsparser.add_argument("--app-icon")
 
-argsparser.add_argument("--disable-web-security", type=bool, default=True)
-argsparser.add_argument("--session-temp", type=bool, default=False)
-argsparser.add_argument("--node-integration", type=bool, default=False)
+argsparser.add_argument("--disable-web-security", action="store_true")
+argsparser.add_argument("--session-temp", action="store_true")
+argsparser.add_argument("--node-integration", action="store_true")
+
+argsparser.add_argument("--fullscreen", action="store_true")
+argsparser.add_argument("--width", type=int, default=800)
+argsparser.add_argument("--height", type=int, default=600)
 
 args = argsparser.parse_args()
 
 # --------------------------------------- show warnings
 
-if aegs.node_integration:
+if args.node_integration:
     print("WARNING: the dangerous flag --node-integration gives your web application access to the system in the electron template")
 
 # --------------------------------------- templates directory
@@ -43,7 +47,7 @@ templates_dir_2 = "/opt/justwebpackager/templates"
 
 if args.templates_dir:
     templates_dir = args.templates_dir
-    if os.path.isdir(templates_dir):
+    if not os.path.isdir(templates_dir):
         print(f"you 'templates-dir' directory not found in: {templates_dir}", file=sys.stderr)
         sys.exit(1)
 elif os.path.isdir(templates_dir_1):
@@ -67,8 +71,6 @@ print(f"current template dir: {current_template_dir}")
 # --------------------------------------- generate sources
 
 sources_dir = os.path.join(args.output_sources, current_template_name)
-os.makedirs(sources_dir, exist_ok=True)
-
 if os.path.isdir(sources_dir):
     shutil.rmtree(sources_dir)
 shutil.copytree(current_template_dir, sources_dir)
