@@ -1,5 +1,17 @@
 {
   "name": "template",
   "version": "1.0.0",
-  "main": "main.js"
+  "main": "main.js",
+  
+  "devDependencies": {
+    "electron": "45.4.1",
+    "electron-builder": "26.18.0"
+  },
+  
+  "scripts": {
+    "start": "electron .",
+    "build:win": "electron-builder --win",
+    "build:mac": "electron-builder --mac",
+    "build:linux": "electron-builder --linux"
+  }
 }
