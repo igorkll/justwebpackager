@@ -10,6 +10,12 @@
     "electron-builder": "26.18.0"
   },
 
+  "homepage": "https://stub.stub/stub",
+  "author": {
+    "name": "stub",
+    "email": "stub@stub.com"
+  },
+
   "scripts": {
     "start": "electron .",
     "build:linux": "electron-builder --linux",
@@ -24,6 +30,7 @@
       "output": ".build" 
     },
     "linux": {
+      "artifactName": "${productName}-${version}-${os}-${arch}.${ext}",
       "target": [
         { "target": "AppImage", "arch": ["x64", "arm64"] },
         { "target": "flatpak", "arch": ["x64", "arm64"] },
