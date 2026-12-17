@@ -24,20 +24,20 @@ function createWindow() {
 
     win.removeMenu();
 
-    if (!debug) {
+    if (!( !{{%% ALLOW_ALL_HOTKEYS %%}}! )) {
         let beforeInputEvent = (event, input) => {
             let isBlocked = false;
 
-            if (input.code === 'F5' || input.code === 'F11' || input.code === 'F12') {
+            if ((input.code === 'F5' && !( !{{%% ALLOW_F5_HOTKEY %%}}! )) || (input.code === 'F11' && !( !{{%% ALLOW_F11_HOTKEY %%}}! )) || (input.code === 'F12' && !( !{{%% ALLOW_F12_HOTKEY %%}}! ))) {
                 isBlocked = true;
             }
 
             const ctrlOrCmd = input.control || input.meta
             if (ctrlOrCmd) {
-                isBlocked = input.code === 'KeyR' ||
-                    input.code === 'KeyW' ||
-                    input.code === 'KeyQ' ||
-                    input.code === 'KeyM'
+                isBlocked = (input.code === 'KeyR' && !( !{{%% ALLOW_CTRL_R_HOTKEY %%}}! ) ) ||
+                    (input.code === 'KeyW' && !( !{{%% ALLOW_CTRL_W_HOTKEY %%}}! ) ) ||
+                    (input.code === 'KeyQ' && !( !{{%% ALLOW_CTRL_Q_HOTKEY %%}}! ) ) ||
+                    (input.code === 'KeyM' && !( !{{%% ALLOW_CTRL_M_HOTKEY %%}}! ) )
             }
 
             if (isBlocked) {
