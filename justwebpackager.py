@@ -34,6 +34,8 @@ argsparser.add_argument("--node-integration", action="store_true")
 argsparser.add_argument("--fullscreen", action="store_true")
 argsparser.add_argument("--width", type=int, default=800)
 argsparser.add_argument("--height", type=int, default=600)
+argsparser.add_argument("--min-width", type=int, default=400)
+argsparser.add_argument("--min-height", type=int, default=300)
 
 args = argsparser.parse_args()
 
@@ -210,6 +212,8 @@ tPrepair("APP_NAME", args.app_name)
 tPrepair("FULLSCREEN", args.fullscreen)
 tPrepair("WIDTH", args.width)
 tPrepair("HEIGHT", args.height)
+tPrepair("MIN_WIDTH", args.min_width)
+tPrepair("MIN_HEIGHT", args.min_height)
 
 tPrepair("DISABLE_WEB_SECURITY", args.disable_web_security)
 tPrepair("SESSION_TEMP", args.session_temp)

@@ -9,6 +9,8 @@ function createWindow() {
         frame: !fullscreen,
         width: !{{%% WIDTH %%}}!,
         height: !{{%% HEIGHT %%}}!,
+        minWidth: !{{%% MIN_WIDTH %%}}!,
+        minHeight: !{{%% MIN_HEIGHT %%}}!,
         show: false,
         backgroundColor: '#000000',
         icon: path.join(__dirname, 'icons/icon.png'),
