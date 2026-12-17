@@ -72,6 +72,14 @@ def to_png_contain(src_path: str, dst_path: str, size: int):
     # 6. Сохраняем PNG
     canvas.save(dst_path, "PNG", optimize=True)
 
+def conv_image(conv_data, src_path, dst_path):
+    print(f"convert image: {conv_data}, {src_path}, {dst_path}")
+    if conv_data[0] == "png":
+        to_png_contain(src_path, dst_path, conv_data[1])
+    else:
+        print(f"failed to convert image: {conv_data}, {src_path}, {dst_path}", file=sys.stderr)
+        sys.exit(1)
+
 # --------------------------------------- show errors/warnings
 
 if not os.path.isdir(args.web_dir):
@@ -107,6 +115,11 @@ else:
 print(f"templates dir: {templates_dir}")
 
 current_template_name = args.template
+internal_template_name = ".data"
+if current_template_name == internal_template_name:
+    print(f"{current_template_name} not a template", file=sys.stderr)
+    sys.exit(1)
+
 current_template_dir = os.path.join(templates_dir, current_template_name)
 if not os.path.isdir(current_template_dir):
     print(f"template '{current_template_name}' not found in: {templates_dir}", file=sys.stderr)
@@ -116,24 +129,40 @@ print(f"current template dir: {current_template_dir}")
 
 # --------------------------------------- generate sources
 
+# ----- copy template
 sources_dir = os.path.join(args.output_sources, current_template_name)
 remove_path(sources_dir)
 shutil.copytree(current_template_dir, sources_dir)
+
+print(f"sources dir: {sources_dir}")
 
 template_json_path = os.path.join(sources_dir, "template.json")
 with open(template_json_path, 'r', encoding='utf-8') as f:
     template_json = json.load(f)
 
+# ----- copy web content
 web_dir = os.path.join(sources_dir, template_json["web_dir"])
 print(f"web dir: {web_dir}")
 remove_path(web_dir)
-
 shutil.copytree(args.web_dir, web_dir)
 
-icons_path = os.path.join(sources_dir, "icons")
-os.makedirs(icons_path, exist_ok=True)
+# ----- writing icons
 
-icon_path = os.path.join(icons_path, "icon.png")
+print("writing icons")
 
-if args.app_icon:
-    to_png_contain(args.app_icon, icon_path, 1024)
+app_icon = args.app_icon
+if not app_icon:
+    app_icon = os.path.join(templates_dir, internal_template_name, "deficon.png")
+
+for icons_data in template_json["icons"]:
+    dir_local_path = icons_data[0]
+    conv_data = icons_data[1]
+    file_path_in_dir = icons_data[2]
+
+    print(f"writing icon: {dir_local_path}, {conv_data}, {file_path_in_dir}")
+
+    dir_full_path = os.path.join(sources_dir, dir_local_path)
+    file_full_path = os.path.join(dir_full_path, file_path_in_dir)
+
+    os.makedirs(dir_full_path, exist_ok=True)
+    conv_image(conv_data, app_icon, file_full_path)
