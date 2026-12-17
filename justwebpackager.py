@@ -4,6 +4,7 @@ import os
 import sys
 import shutil
 import json
+from PIL import Image, ImageOps
 
 # --------------------------------------- parsing cli arguments
 
@@ -42,6 +43,34 @@ def remove_path(path):
         shutil.rmtree(path)
     elif os.path.exists(path) or os.path.islink(path):
         os.remove(path)
+
+def to_png_contain(src_path: str, dst_path: str, size: int):
+    # 1. Открываем и учитываем EXIF-ориентацию (важно для фото с телефона)
+    img = Image.open(src_path)
+    img = ImageOps.exif_transpose(img)
+
+    # 2. Приводим к RGBA (нужен прозрачный фон для полей)
+    if img.mode != "RGBA":
+        # P (палитра) и LA (серый+альфа) конвертируем через RGBA
+        img = img.convert("RGBA")
+
+    # 3. Вычисляем масштаб "contain": min(...) — вписать целиком
+    w, h = img.size
+    scale = min(size / w, size / h)
+    new_w = max(1, round(w * scale))
+    new_h = max(1, round(h * scale))
+
+    # 4. Ресайз с высоким качеством (LANCZOS)
+    resized = img.resize((new_w, new_h), Image.Resampling.LANCZOS)
+
+    # 5. Холст 1024x1024 с прозрачным фоном и вставка по центру
+    canvas = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    offset_x = (size - new_w) // 2
+    offset_y = (size - new_h) // 2
+    canvas.paste(resized, (offset_x, offset_y), resized)
+
+    # 6. Сохраняем PNG
+    canvas.save(dst_path, "PNG", optimize=True)
 
 # --------------------------------------- show errors/warnings
 
@@ -100,3 +129,11 @@ print(f"web dir: {web_dir}")
 remove_path(web_dir)
 
 shutil.copytree(args.web_dir, web_dir)
+
+icons_path = os.path.join(sources_dir, "icons")
+os.makedirs(icons_path, exists_ok=True)
+
+icon_path = os.path.join(icons_path, "icon.png")
+
+if args.app_icon:
+    to_png_contain(args.app_icon, icon_path, 1024)
