@@ -14,6 +14,7 @@ function createWindow() {
         show: false,
         backgroundColor: '#000000',
         icon: path.join(__dirname, 'icons/icon.png'),
+        autoHideMenuBar: !{{%% ALLOW_MENU_BAR %%}}!,
         webPreferences: {
             devTools: debug, // DON'T FORGET TO TURN OFF THE DAMN DEVTOOLS!
             nodeIntegration: true,
@@ -22,7 +23,9 @@ function createWindow() {
         }
     });
 
-    win.removeMenu();
+    if (!( !{{%% ALLOW_MENU_BAR %%}}! )) {
+        win.removeMenu();
+    }
 
     if (!( !{{%% ALLOW_ALL_HOTKEYS %%}}! )) {
         let beforeInputEvent = (event, input) => {
