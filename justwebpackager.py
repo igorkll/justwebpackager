@@ -131,7 +131,7 @@ remove_path(web_dir)
 shutil.copytree(args.web_dir, web_dir)
 
 icons_path = os.path.join(sources_dir, "icons")
-os.makedirs(icons_path, exists_ok=True)
+os.makedirs(icons_path, exist_ok=True)
 
 icon_path = os.path.join(icons_path, "icon.png")
 
