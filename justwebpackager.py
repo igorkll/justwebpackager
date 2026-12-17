@@ -15,8 +15,7 @@ argsparser = argparse.ArgumentParser(
 )
 
 argsparser.add_argument("web_dir")
-argsparser.add_argument("-o", "--output-sources", default="output_sources")
-argsparser.add_argument("-b", "--output-builds", default="output_builds")
+argsparser.add_argument("-o", "--output", default="output")
 argsparser.add_argument("-t", "--template", default="electron")
 argsparser.add_argument("--templates-dir")
 
@@ -164,7 +163,7 @@ print(f"current template dir: {current_template_dir}")
 # --------------------------------------- generate sources
 
 # ----- copy template
-sources_dir = os.path.join(args.output_sources, current_template_name)
+sources_dir = os.path.join(args.output, current_template_name)
 remove_path(sources_dir)
 shutil.copytree(current_template_dir, sources_dir)
 
