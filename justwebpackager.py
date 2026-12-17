@@ -4,6 +4,7 @@ import os
 import sys
 import shutil
 import json
+import subprocess
 from pathlib import Path
 from PIL import Image, ImageOps
 
@@ -18,6 +19,8 @@ argsparser.add_argument("web_dir")
 argsparser.add_argument("-o", "--output", default="output")
 argsparser.add_argument("-t", "--template", default="electron")
 argsparser.add_argument("--templates-dir")
+
+argsparser.add_argument("-b", "--build", action="store_true")
 
 argsparser.add_argument("--package-name", default="justwebpackager_example")
 argsparser.add_argument("--package-id", default="com.justwebpackager.example")
@@ -241,7 +244,20 @@ tPrepair("ALLOW_CTRL_M_HOTKEY", args.allow_ctrl_m_hotkey)
 allowed_exts = [".html", ".js", ".css", ".json"]
 writeTemplateValues(sources_dir, template_values, allowed_exts)
 
-# ----- done
+# --------------------------------------- build
+
+if args.build:
+    print("build application")
+
+    for build_command in template_json["build_commands"]:
+        print(f"execute build command {sources_dir}: {build_command}")
+        subprocess.run(
+            build_command,
+            cwd=sources_dir,
+            shell=True
+        )
+
+# --------------------------------------- done
 
 print("---------------- DONE! ----------------")
 print(f"sources dir: {sources_dir}")
