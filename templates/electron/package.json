@@ -37,8 +37,13 @@
       "target": ["AppImage", "flatpak", "deb"]
     },
     "win": {
-      "artifactName": "${productName}-${version}-${os}-${arch}-${target}.${ext}",
       "target": ["nsis", "portable"]
+    },
+    "nsis": {
+      "artifactName": "${productName}-${version}-${arch}-Setup.${ext}"
+    },
+    "portable": {
+      "artifactName": "${productName}-${version}-${arch}-Portable.${ext}"
     }
   }
 }
