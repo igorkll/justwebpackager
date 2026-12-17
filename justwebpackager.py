@@ -215,7 +215,7 @@ tPrepair("DISABLE_WEB_SECURITY", args.disable_web_security)
 tPrepair("SESSION_TEMP", args.session_temp)
 tPrepair("NODE_INTEGRATION", args.node_integration)
 
-allowed_exts = [".html", ".js", ".css"]
+allowed_exts = [".html", ".js", ".css", ".json"]
 writeTemplateValues(sources_dir, template_values, allowed_exts)
 
 # ----- done

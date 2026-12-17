@@ -6,7 +6,7 @@ const path = require('path');
 
 function createWindow() {
     const win = new BrowserWindow({
-        frame: debug,
+        frame: !fullscreen,
         width: !{{%% WIDTH %%}}!,
         height: !{{%% HEIGHT %%}}!,
         show: false,
@@ -19,6 +19,8 @@ function createWindow() {
             webviewTag: true
         }
     });
+
+    win.removeMenu();
 
     if (!debug) {
         let beforeInputEvent = (event, input) => {
