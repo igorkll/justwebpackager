@@ -4,13 +4,14 @@ let fullscreen = true;
 const { app, BrowserWindow, ipcMain } = require('electron');
 const path = require('path');
 
-function createWindow () {
+function createWindow() {
     const win = new BrowserWindow({
         frame: debug,
         width: 1280,
         height: 720,
         show: false,
         backgroundColor: '#000000',
+        icon: path.join(__dirname, 'icons/icon.png'),
         webPreferences: {
             devTools: debug, // DON'T FORGET TO TURN OFF THE DAMN DEVTOOLS!
             nodeIntegration: true,
