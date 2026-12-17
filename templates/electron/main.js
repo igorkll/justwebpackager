@@ -1,5 +1,5 @@
 let debug = false;
-let fullscreen = true;
+let fullscreen = !{{%% FULLSCREEN %%}}!;
 
 const { app, BrowserWindow, ipcMain } = require('electron');
 const path = require('path');
@@ -7,8 +7,8 @@ const path = require('path');
 function createWindow() {
     const win = new BrowserWindow({
         frame: debug,
-        width: 1280,
-        height: 720,
+        width: !{{%% WIDTH %%}}!,
+        height: !{{%% HEIGHT %%}}!,
         show: false,
         backgroundColor: '#000000',
         icon: path.join(__dirname, 'icons/icon.png'),

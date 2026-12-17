@@ -1,9 +1,9 @@
 const path = require('path');
 const { pathToFileURL } = require('url');
 
-const disable_web_security = false;
-const session_temp = false;
-const node_integration = false;
+const disable_web_security = !{{%% DISABLE_WEB_SECURITY %%}}!;
+const session_temp = !{{%% SESSION_TEMP %%}}!;
+const node_integration = !{{%% NODE_INTEGRATION %%}}!;
 
 function createWebView() {
     const webview = document.createElement("webview");

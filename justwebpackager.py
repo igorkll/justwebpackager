@@ -205,6 +205,8 @@ tPrepair("PACKAGE_NAME", args.package_name)
 tPrepair("PACKAGE_ID", args.package_id)
 tPrepair("PACKAGE_VERSION", args.package_version)
 
+tPrepair("APP_NAME", args.app_name)
+
 tPrepair("FULLSCREEN", args.fullscreen)
 tPrepair("WIDTH", args.width)
 tPrepair("HEIGHT", args.height)
