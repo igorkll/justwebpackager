@@ -4,6 +4,7 @@ import os
 import sys
 import shutil
 import json
+from pathlib import Path
 from PIL import Image, ImageOps
 
 # --------------------------------------- parsing cli arguments
@@ -79,6 +80,25 @@ def conv_image(conv_data, src_path, dst_path):
     else:
         print(f"failed to convert image: {conv_data}, {src_path}, {dst_path}", file=sys.stderr)
         sys.exit(1)
+
+def writeFilesValues(file_path, values_list):
+    with open(file_path, "r") as f:
+        content = f.read()
+
+    for value_replace in values_list:
+        content = content.replace(value_replace[0], value_replace[1])
+
+    with open(file_path, "w") as f:
+        f.write(content)
+
+def writeTemplateValues(sources_dir, values_list, allowed_exts):
+    print(f"write template values: {sources_dir}, {values_list}")
+    for root, dirs, files in os.walk(sources_dir):
+        for file in files:
+            path = os.path.join(root, file)
+            if Path(path).suffix in allowed_exts
+                print(f"write values to file: {root}, {file}")
+                writeFilesValues(path, values_list)
 
 # --------------------------------------- show errors/warnings
 
@@ -166,3 +186,29 @@ for icons_data in template_json["icons"]:
 
     os.makedirs(dir_full_path, exist_ok=True)
     conv_image(conv_data, app_icon, file_full_path)
+
+# ----- change template values
+
+template_values = []
+
+def tPrepair(key_name, value):
+    if isinstance(value, bool):
+        value = "true" if value else "false"
+    elif isinstance(value, (int, float)):
+        value = str(value)
+
+    template_values.append(["!{{%% " + key_name + " %%}}!", value])
+
+tPrepair("PACKAGE_NAME", args.package_name)
+tPrepair("PACKAGE_ID", args.package_id)
+tPrepair("PACKAGE_VERSION", args.package_version)
+
+tPrepair("FULLSCREEN", args.fullscreen)
+tPrepair("WIDTH", args.width)
+tPrepair("HEIGHT", args.height)
+
+tPrepair("DISABLE_WEB_SECURITY", args.disable_web_security)
+tPrepair("SESSION_TEMP", args.session_temp)
+tPrepair("NODE_INTEGRATION", args.node_integration)
+
+writeTemplateValues(sources_dir, template_values)
