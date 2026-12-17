@@ -96,9 +96,11 @@ def writeTemplateValues(sources_dir, values_list, allowed_exts):
     for root, dirs, files in os.walk(sources_dir):
         for file in files:
             path = os.path.join(root, file)
-            if Path(path).suffix in allowed_exts
+            if Path(path).suffix in allowed_exts:
                 print(f"write values to file: {root}, {file}")
                 writeFilesValues(path, values_list)
+            else:
+                print(f"ignore file: {root}, {file}")
 
 # --------------------------------------- show errors/warnings
 
@@ -211,4 +213,10 @@ tPrepair("DISABLE_WEB_SECURITY", args.disable_web_security)
 tPrepair("SESSION_TEMP", args.session_temp)
 tPrepair("NODE_INTEGRATION", args.node_integration)
 
-writeTemplateValues(sources_dir, template_values)
+allowed_exts = [".html", ".js", ".css"]
+writeTemplateValues(sources_dir, template_values, allowed_exts)
+
+# ----- done
+
+print("---------------- DONE! ----------------")
+print(f"sources dir: {sources_dir}")
