@@ -1,0 +1,9 @@
+{
+    "web_dir": "web_dir",
+    "build_dir": ".build",
+    "icons": [
+        ["icons", ["png", 1024], "icon.png"]
+    ],
+    "build_commands": [
+    ]
+}
