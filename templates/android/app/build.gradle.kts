@@ -24,7 +24,6 @@ android {
 
             optimization {
                 enable = true
-                packageScope = setOf("androidx.**")
             }
         }
         debug {
