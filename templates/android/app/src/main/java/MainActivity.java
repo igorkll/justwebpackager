@@ -14,6 +14,11 @@ import android.os.Build;
 import android.view.Window;
 import android.view.WindowManager;
 
+import android.content.Context;
+import android.content.ContextWrapper;
+import android.content.pm.ApplicationInfo;
+import android.os.Build;
+
 public class MainActivity extends Activity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -46,7 +51,7 @@ public class MainActivity extends Activity {
             );
         }
 
-        WebView webView = new WebView(this);
+        WebView webView = new WebView(createWebViewContext());
 
         WebSettings settings = webView.getSettings();
         settings.setJavaScriptEnabled(true);
@@ -62,5 +67,23 @@ public class MainActivity extends Activity {
         setContentView(webView);
 
         webView.loadUrl("file:///android_asset/web_dir/index.html");
+    }
+
+    private Context createWebViewContext() {
+        final ApplicationInfo appInfo =
+            new ApplicationInfo(getApplicationInfo());
+
+        // На современных Android используем текущий уровень API.
+        // На старых устройствах сохраняем исходное поведение.
+        if (Build.VERSION.SDK_INT >= 28) {
+            appInfo.targetSdkVersion = Build.VERSION.SDK_INT;
+        }
+
+        return new ContextWrapper(this) {
+            @Override
+            public ApplicationInfo getApplicationInfo() {
+                return appInfo;
+            }
+        };
     }
 }
