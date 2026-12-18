@@ -243,7 +243,15 @@ tPrepair("ALLOW_CTRL_W_HOTKEY", args.allow_ctrl_w_hotkey)
 tPrepair("ALLOW_CTRL_Q_HOTKEY", args.allow_ctrl_q_hotkey)
 tPrepair("ALLOW_CTRL_M_HOTKEY", args.allow_ctrl_m_hotkey)
 
-allowed_exts = [".html", ".js", ".css", ".json"]
+allowed_exts = [
+    ".html",
+    ".js",
+    ".css",
+    ".json",
+    ".kts",
+    ".java",
+    ".xml"
+]
 writeTemplateValues(sources_dir, template_values, allowed_exts)
 
 # --------------------------------------- build
