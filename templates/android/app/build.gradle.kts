@@ -5,13 +5,13 @@ plugins {
 android {
     namespace = "!{{%% PACKAGE_ID %%}}!"
     compileSdk {
-        version = release(19)
+        version = release(26)
     }
 
     defaultConfig {
         applicationId = "!{{%% PACKAGE_ID %%}}!"
         minSdk = 19
-        targetSdk = 19
+        targetSdk = 26
         versionCode = !{{%% PACKAGE_VERSION_CODE %%}}!
         versionName = "!{{%% PACKAGE_VERSION %%}}!"
     }
