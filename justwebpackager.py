@@ -27,6 +27,8 @@ argsparser.add_argument("--package-id", default="com.justwebpackager.example")
 argsparser.add_argument("--package-version-code", type=int, default=1)
 argsparser.add_argument("--package-version", default="1.0.0")
 
+argsparser.add_argument("--bg-color-rgb", default="000000")
+
 argsparser.add_argument("--app-name", default="Justwebpackager Example")
 argsparser.add_argument("--app-icon")
 
@@ -242,6 +244,8 @@ tPrepair("ALLOW_CTRL_R_HOTKEY", args.allow_ctrl_r_hotkey)
 tPrepair("ALLOW_CTRL_W_HOTKEY", args.allow_ctrl_w_hotkey)
 tPrepair("ALLOW_CTRL_Q_HOTKEY", args.allow_ctrl_q_hotkey)
 tPrepair("ALLOW_CTRL_M_HOTKEY", args.allow_ctrl_m_hotkey)
+
+tPrepair("BG_COLOR_RGB", args.bg_color_rgb)
 
 allowed_exts = [
     ".html",

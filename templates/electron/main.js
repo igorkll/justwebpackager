@@ -12,7 +12,7 @@ function createWindow() {
         minWidth: !{{%% MIN_WIDTH %%}}!,
         minHeight: !{{%% MIN_HEIGHT %%}}!,
         show: false,
-        backgroundColor: '#000000',
+        backgroundColor: '#!{{%% BG_COLOR_RGB %%}}!',
         icon: path.join(__dirname, 'icons/icon.png'),
         autoHideMenuBar: !{{%% ALLOW_MENU_BAR %%}}!,
         webPreferences: {
