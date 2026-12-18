@@ -16,21 +16,10 @@
             android:stateNotNeeded="true"
             android:excludeFromRecents="true">
 
-            <!-- Обычный запуск (иконка в списке приложений) -->
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
-
-            <!-- Роль домашнего экрана (лаунчера) -->
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.HOME" />
-                <category android:name="android.intent.category.DEFAULT" />
-            </intent-filter>
-
         </activity>
-
     </application>
-
 </manifest>
