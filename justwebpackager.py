@@ -24,6 +24,7 @@ argsparser.add_argument("-b", "--build", action="store_true")
 
 argsparser.add_argument("--package-name", default="justwebpackager_example")
 argsparser.add_argument("--package-id", default="com.justwebpackager.example")
+argsparser.add_argument("--package-version-code", type=int, default=1)
 argsparser.add_argument("--package-version", default="1.0.0")
 
 argsparser.add_argument("--app-name", default="Justwebpackager Example")
@@ -217,6 +218,7 @@ def tPrepair(key_name, value):
 
 tPrepair("PACKAGE_NAME", args.package_name)
 tPrepair("PACKAGE_ID", args.package_id)
+tPrepair("PACKAGE_VERSION_CODE", args.package_version_code)
 tPrepair("PACKAGE_VERSION", args.package_version)
 
 tPrepair("APP_NAME", args.app_name)
