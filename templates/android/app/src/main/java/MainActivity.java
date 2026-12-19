@@ -36,19 +36,8 @@ public class MainActivity extends Activity {
                     WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS
             );
 
-            getWindow().setStatusBarColor(Color.parseColor("#!{{%% BG_COLOR_RGB %%}}!"));
-            getWindow().setNavigationBarColor(Color.parseColor("#!{{%% BG_COLOR_RGB %%}}!"));
-        }
-
-        if (!{{%% FULLSCREEN %%}}!) {
-            getWindow().getDecorView().setSystemUiVisibility(
-                    View.SYSTEM_UI_FLAG_FULLSCREEN
-                    | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
-                    | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
-                    | View.SYSTEM_UI_FLAG_LAYOUT_STABLE
-                    | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
-                    | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
-            );
+            window.setStatusBarColor(Color.parseColor("#!{{%% BG_COLOR_RGB %%}}!"));
+            window.setNavigationBarColor(Color.parseColor("#!{{%% BG_COLOR_RGB %%}}!"));
         }
 
         WebView webView = new WebView(createWebViewContext());
@@ -62,6 +51,38 @@ public class MainActivity extends Activity {
             settings.setAllowContentAccess(true);
             settings.setAllowFileAccessFromFileURLs(true);
             settings.setAllowUniversalAccessFromFileURLs(true);
+        }
+
+        if (!{{%% FULLSCREEN %%}}!) {
+            Window window = getWindow();
+            
+            if (Build.VERSION.SDK_INT >= 30) {
+                webView.post(new Runnable() {
+                    @Override
+                    public void run() {
+                        android.view.WindowInsetsController controller =
+                                window.getInsetsController();
+
+                        if (controller != null) {
+                            controller.hide(
+                                    android.view.WindowInsets.Type.statusBars() |
+                                            android.view.WindowInsets.Type.navigationBars()
+                            );
+
+                            controller.setSystemBarsBehavior(
+                                    android.view.WindowInsetsController
+                                            .BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+                            );
+                        }
+                    }
+                });
+            } else {
+                window.getDecorView().setSystemUiVisibility(
+                        View.SYSTEM_UI_FLAG_FULLSCREEN |
+                                View.SYSTEM_UI_FLAG_HIDE_NAVIGATION |
+                                View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
+                );
+            }
         }
 
         setContentView(webView);

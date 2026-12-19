@@ -5,7 +5,7 @@ plugins {
 android {
     namespace = "!{{%% PACKAGE_ID %%}}!"
     compileSdk {
-        version = release(26)
+        version = release(35)
     }
 
     defaultConfig {
