@@ -3,3 +3,6 @@ It simply packages the web application from the folder containing index.html int
 supports cross‑compilation for different operating systems and different architectures. This allows, for example, to build applications for arm64 Linux from a computer running on x86_64  
 It also blocks all browser hotkeys by default. However, it allows you to enable them all at once or individually using flags.
 
+## export templates
+* electron - Generates an electron project with an electron-builder configured for Windows and Linux.
+* android - It generates an Android Studio project with support starting from Android 4.4 up to Android 17. However, keep in mind that on Android 4.4, the web app will run in a very old WebView.
