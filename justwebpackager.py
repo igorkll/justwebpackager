@@ -28,6 +28,7 @@ argsparser.add_argument("--package-version-code", type=int, default=1)
 argsparser.add_argument("--package-version", default="1.0.0")
 
 argsparser.add_argument("--bg-color-rgb", default="000000")
+argsparser.add_argument("--android-v26-icon-bg-rgb", default="ffffff")
 
 argsparser.add_argument("--app-name", default="Justwebpackager Example")
 argsparser.add_argument("--app-icon")
@@ -248,6 +249,7 @@ tPrepair("ALLOW_CTRL_Q_HOTKEY", args.allow_ctrl_q_hotkey)
 tPrepair("ALLOW_CTRL_M_HOTKEY", args.allow_ctrl_m_hotkey)
 
 tPrepair("BG_COLOR_RGB", args.bg_color_rgb)
+tPrepair("ANDROID_V26_ICON_BG_RGB", args.android_v26_icon_bg_rgb)
 
 tPrepair("ANDROID_SOFT_INPUT_MODE", args.android_soft_input_mode)
 

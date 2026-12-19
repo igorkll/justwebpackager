@@ -2,7 +2,7 @@
     "web_dir": "app/src/main/assets/web_dir",
     "build_dir": ".build",
     "icons": [
-        ["app/src/main/res/drawable", ["png", 512], "ic_launcher.png"]
+        ["app/src/main/res/drawable", ["png", 512], "ic_launcher_image.png"]
     ],
     "build_commands": [
     ]
