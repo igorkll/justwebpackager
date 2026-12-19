@@ -52,6 +52,8 @@ argsparser.add_argument("--height", type=int, default=600)
 argsparser.add_argument("--min-width", type=int, default=400)
 argsparser.add_argument("--min-height", type=int, default=300)
 
+argsparser.add_argument("--android-soft-input-mode", default="adjustResize")
+
 args = argsparser.parse_args()
 
 # ---------------------------------------
@@ -246,6 +248,8 @@ tPrepair("ALLOW_CTRL_Q_HOTKEY", args.allow_ctrl_q_hotkey)
 tPrepair("ALLOW_CTRL_M_HOTKEY", args.allow_ctrl_m_hotkey)
 
 tPrepair("BG_COLOR_RGB", args.bg_color_rgb)
+
+tPrepair("ANDROID_SOFT_INPUT_MODE", args.android_soft_input_mode)
 
 allowed_exts = [
     ".html",
