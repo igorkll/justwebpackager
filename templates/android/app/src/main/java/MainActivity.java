@@ -53,39 +53,11 @@ public class MainActivity extends Activity {
             settings.setAllowUniversalAccessFromFileURLs(true);
         }
 
-        if (!{{%% FULLSCREEN %%}}!) {
-            Window window = getWindow();
-            
-            if (Build.VERSION.SDK_INT >= 30) {
-                webView.post(new Runnable() {
-                    @Override
-                    public void run() {
-                        android.view.WindowInsetsController controller =
-                                window.getInsetsController();
-
-                        if (controller != null) {
-                            controller.hide(
-                                    android.view.WindowInsets.Type.statusBars() |
-                                            android.view.WindowInsets.Type.navigationBars()
-                            );
-
-                            controller.setSystemBarsBehavior(
-                                    android.view.WindowInsetsController
-                                            .BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
-                            );
-                        }
-                    }
-                });
-            } else {
-                window.getDecorView().setSystemUiVisibility(
-                        View.SYSTEM_UI_FLAG_FULLSCREEN |
-                                View.SYSTEM_UI_FLAG_HIDE_NAVIGATION |
-                                View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
-                );
-            }
-        }
-
         setContentView(webView);
+
+        if (!{{%% FULLSCREEN %%}}!) {
+            applyFullscreenMode();
+        }
 
         webView.loadUrl("file:///android_asset/web_dir/index.html");
     }
@@ -106,5 +78,55 @@ public class MainActivity extends Activity {
                 return appInfo;
             }
         };
+    }
+
+    private void applyFullscreenMode() {
+        Window window = getWindow();
+        View decor = window.getDecorView();
+
+        if (Build.VERSION.SDK_INT >= 30) {
+            // Android 11+
+            window.setDecorFitsSystemWindows(false);
+
+            WindowManager.LayoutParams params = window.getAttributes();
+            params.layoutInDisplayCutoutMode =
+                    WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES;
+            window.setAttributes(params);
+
+            decor.post(() -> {
+                android.view.WindowInsetsController controller =
+                        decor.getWindowInsetsController();
+
+                if (controller != null) {
+                    controller.setSystemBarsBehavior(
+                            android.view.WindowInsetsController
+                                    .BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+                    );
+
+                    controller.hide(
+                            android.view.WindowInsets.Type.statusBars() |
+                            android.view.WindowInsets.Type.navigationBars()
+                    );
+                }
+            });
+        } else {
+            // Android 4.4 – 10
+
+            if (Build.VERSION.SDK_INT >= 28) {
+                WindowManager.LayoutParams params = window.getAttributes();
+                params.layoutInDisplayCutoutMode =
+                        WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES;
+                window.setAttributes(params);
+            }
+
+            decor.setSystemUiVisibility(
+                    View.SYSTEM_UI_FLAG_FULLSCREEN |
+                    View.SYSTEM_UI_FLAG_HIDE_NAVIGATION |
+                    View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY |
+                    View.SYSTEM_UI_FLAG_LAYOUT_STABLE |
+                    View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN |
+                    View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
+            );
+        }
     }
 }
