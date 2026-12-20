@@ -20,6 +20,8 @@ import android.content.pm.ApplicationInfo;
 import android.os.Build;
 
 public class MainActivity extends Activity {
+    boolean isFullscreen = false;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -41,6 +43,18 @@ public class MainActivity extends Activity {
         }
 
         WebView webView = new WebView(createWebViewContext());
+
+        webView.setWebChromeClient(new WebChromeClient() {
+            @Override
+            public void onShowCustomView(View view, CustomViewCallback callback) {
+                applyFullscreenMode();
+            }
+
+            @Override
+            public void onHideCustomView() {
+                exitFullscreenMode();
+            }
+        });
 
         WebSettings settings = webView.getSettings();
         settings.setJavaScriptEnabled(true);
@@ -81,6 +95,9 @@ public class MainActivity extends Activity {
     }
 
     private void applyFullscreenMode() {
+        if (!isFullscreen) return;
+        isFullscreen = true;
+
         Window window = getWindow();
         View decor = window.getDecorView();
 
@@ -128,5 +145,10 @@ public class MainActivity extends Activity {
                     View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
             );
         }
+    }
+
+    private void exitFullscreenMode() {
+        if (isFullscreen) return;
+        isFullscreen = false;
     }
 }
