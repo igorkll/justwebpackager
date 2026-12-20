@@ -95,7 +95,7 @@ public class MainActivity extends Activity {
     }
 
     private void applyFullscreenMode() {
-        if (!isFullscreen) return;
+        if (isFullscreen) return;
         isFullscreen = true;
 
         Window window = getWindow();
@@ -148,7 +148,7 @@ public class MainActivity extends Activity {
     }
 
     private void exitFullscreenMode() {
-        if (isFullscreen) return;
+        if (!isFullscreen) return;
         isFullscreen = false;
     }
 }
