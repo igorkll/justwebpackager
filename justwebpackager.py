@@ -54,6 +54,7 @@ argsparser.add_argument("--min-width", type=int, default=400)
 argsparser.add_argument("--min-height", type=int, default=300)
 
 argsparser.add_argument("--android-soft-input-mode", default="adjustResize")
+argsparser.add_argument("--android-bypass-fetch-restrictions", action="store_true")
 
 args = argsparser.parse_args()
 
@@ -252,6 +253,7 @@ tPrepair("BG_COLOR_RGB", args.bg_color_rgb)
 tPrepair("ANDROID_V26_ICON_BG_RGB", args.android_v26_icon_bg_rgb)
 
 tPrepair("ANDROID_SOFT_INPUT_MODE", args.android_soft_input_mode)
+tPrepair("ANDROID_BYPASS_FETCH_RESTRICTIONS", args.android_bypass_fetch_restrictions)
 
 allowed_exts = [
     ".html",

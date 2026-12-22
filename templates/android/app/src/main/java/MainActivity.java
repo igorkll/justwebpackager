@@ -94,6 +94,15 @@ public class MainActivity extends Activity {
             public void onHideCustomView() {
                 hideCustomViewInternal();
             }
+
+            @Override
+            public WebResourceResponse shouldInterceptRequest(WebView view, String url) {
+                if (!{{%% ANDROID_BYPASS_FETCH_RESTRICTIONS %%}}! && url.equals("file:///android_asset/web_dir/index.html")) {
+                    return addHtmlFetchHook(url);
+                }
+
+                return super.shouldInterceptRequest(view, url);
+            }
         });
 
         WebSettings settings = webView.getSettings();
@@ -113,7 +122,23 @@ public class MainActivity extends Activity {
             applyFullscreenMode();
         }
 
+        if (!{{%% ANDROID_BYPASS_FETCH_RESTRICTIONS %%}}!) {
+            webView.addJavascriptInterface(
+                new AssertBridge(this),
+                "AndroidAssets"
+            );
+        }
+
         webView.loadUrl("file:///android_asset/web_dir/index.html");
+    }
+
+    private WebResourceResponse addHtmlFetchHook(String url) {
+        try {
+            Input
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
 
     /**
