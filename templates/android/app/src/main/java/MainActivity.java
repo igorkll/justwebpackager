@@ -19,6 +19,13 @@ import android.content.Context;
 import android.content.ContextWrapper;
 import android.content.pm.ApplicationInfo;
 
+import android.webkit.WebViewClient;
+import android.webkit.WebResourceResponse;
+
+import java.io.InputStream;
+import java.io.ByteArrayOutputStream;
+import java.io.ByteArrayInputStream;
+
 public class MainActivity extends Activity {
     private boolean isFullscreen = false;
 
@@ -30,7 +37,9 @@ public class MainActivity extends Activity {
     private WebChromeClient.CustomViewCallback customViewCallback;
 
     private String fetchJsHook = """
-
+setInterval(() => {
+alert("test")
+}, 1000);
     """;
 
     @Override
