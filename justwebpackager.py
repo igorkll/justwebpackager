@@ -55,6 +55,7 @@ argsparser.add_argument("--min-height", type=int, default=300)
 
 argsparser.add_argument("--android-soft-input-mode", default="adjustResize")
 argsparser.add_argument("--android-bypass-fetch-restrictions", action="store_true")
+argsparser.add_argument("--android-disable-haptic-feedback", action="store_true")
 
 args = argsparser.parse_args()
 
@@ -254,6 +255,7 @@ tPrepair("ANDROID_V26_ICON_BG_RGB", args.android_v26_icon_bg_rgb)
 
 tPrepair("ANDROID_SOFT_INPUT_MODE", args.android_soft_input_mode)
 tPrepair("ANDROID_BYPASS_FETCH_RESTRICTIONS", args.android_bypass_fetch_restrictions)
+tPrepair("ANDROID_DISABLE_HAPTIC_FEEDBACK", args.android_disable_haptic_feedback)
 
 allowed_exts = [
     ".html",

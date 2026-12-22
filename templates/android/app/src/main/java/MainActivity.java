@@ -71,6 +71,8 @@ public class MainActivity extends Activity {
         webView.setWebChromeClient(new WebChromeClient() {
             @Override
             public void onShowCustomView(View view, CustomViewCallback callback) {
+                setHapticsRecursively(view, ! !{{%% ANDROID_DISABLE_HAPTIC_FEEDBACK %%}}!);
+                
                 // Если уже что-то показываем — корректно отменяем старое
                 if (customView != null) {
                     // Уже в фуллскрине — новый запрос перебивает старый.
@@ -123,6 +125,8 @@ public class MainActivity extends Activity {
         if (!{{%% FULLSCREEN %%}}!) {
             applyFullscreenMode();
         }
+
+        webView.setHapticFeedbackEnabled(! !{{%% ANDROID_DISABLE_HAPTIC_FEEDBACK %%}}!);
 
         if (!{{%% ANDROID_BYPASS_FETCH_RESTRICTIONS %%}}!) {
             webView.addJavascriptInterface(
@@ -242,6 +246,8 @@ public class MainActivity extends Activity {
                     View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
             );
         }
+
+        webView.setHapticFeedbackEnabled(! !{{%% ANDROID_DISABLE_HAPTIC_FEEDBACK %%}}!);
     }
 
     private void exitFullscreenMode() {
@@ -269,6 +275,20 @@ public class MainActivity extends Activity {
             });
         } else {
             decor.setSystemUiVisibility(View.SYSTEM_UI_FLAG_VISIBLE);
+        }
+
+        webView.setHapticFeedbackEnabled(! !{{%% ANDROID_DISABLE_HAPTIC_FEEDBACK %%}}!);
+    }
+
+    private void setHapticsRecursively(View view, boolean state) {
+        view.setHapticFeedbackEnabled(state);
+
+        if (view instanceof ViewGroup) {
+            ViewGroup group = (ViewGroup) view;
+
+            for (int i = 0; i < group.getChildCount(); i++) {
+                setHapticsRecursively(group.getChildAt(i), state);
+            }
         }
     }
 }
