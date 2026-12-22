@@ -273,7 +273,11 @@ writeTemplateValues(sources_dir, template_values, allowed_exts)
 if args.build:
     print("build application")
 
-    for build_command in template_json["build_commands"]:
+    build_commands = template_json["build_commands"]
+    if sys.platform == "win32" and "build_commands_win" in template_json:
+        build_commands = template_json["build_commands_win"]
+
+    for build_command in build_commands:
         print(f"execute build command {sources_dir}: {build_command}")
         subprocess.run(
             build_command,

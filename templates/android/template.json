@@ -5,5 +5,10 @@
         ["app/src/main/res/drawable", ["png", 512], "ic_launcher_image.png"]
     ],
     "build_commands": [
+        "chmod +x gradlew",
+        "./gradlew assembleRelease"
+    ],
+    "build_commands_win": [
+        "gradlew.bat assembleRelease"
     ]
 }
