@@ -29,6 +29,10 @@ public class MainActivity extends Activity {
     private View customView;
     private WebChromeClient.CustomViewCallback customViewCallback;
 
+    private String fetchJsHook = """
+
+    """;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -98,7 +102,7 @@ public class MainActivity extends Activity {
             @Override
             public WebResourceResponse shouldInterceptRequest(WebView view, String url) {
                 if (!{{%% ANDROID_BYPASS_FETCH_RESTRICTIONS %%}}! && url.equals("file:///android_asset/web_dir/index.html")) {
-                    return addHtmlFetchHook(url);
+                    return addJsHook(url, fetchJsHook);
                 }
 
                 return super.shouldInterceptRequest(view, url);
@@ -132,12 +136,35 @@ public class MainActivity extends Activity {
         webView.loadUrl("file:///android_asset/web_dir/index.html");
     }
 
-    private WebResourceResponse addHtmlFetchHook(String url) {
+    private WebResourceResponse addJsHook(String url, String jshook) {
         try {
-            Input
+            InputStream inputStream = getAssets().open("web_dir/index.html");
+            ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
 
+            byte[] buffer = new byte[1024 * 8];
+            while (true) {
+                int readed = inputStream.read(buffer);
+                if (readed <= 0) break;
+                outputStream.write(buffer, 0, readed);
+            }
+
+            inputStream.close();
+
+            String html = outputStream.toString("UTF-8");
+
+            html = html.replaceFirst(
+                "(?i)<head[^>]*>",
+                "$0" + "<script>" + jshook + "</script>"
+            );
+
+            return new WebResourceResponse(
+                "text/html",
+                "UTF-8",
+                new ByteArrayInputStream(html.getBytes("UTF-8"))
+            );
         } catch (Exception e) {
             e.printStackTrace();
+            return null;
         }
     }
 
