@@ -36,11 +36,7 @@ public class MainActivity extends Activity {
     private View customView;
     private WebChromeClient.CustomViewCallback customViewCallback;
 
-    private String fetchJsHook = """
-setInterval(() => {
-alert("test")
-}, 1000);
-    """;
+    private String fetchJsHook = "setInterval(() => {alert('test')}, 1000);";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -107,15 +103,6 @@ alert("test")
             public void onHideCustomView() {
                 hideCustomViewInternal();
             }
-
-            @Override
-            public WebResourceResponse shouldInterceptRequest(WebView view, String url) {
-                if (!{{%% ANDROID_BYPASS_FETCH_RESTRICTIONS %%}}! && url.equals("file:///android_asset/web_dir/index.html")) {
-                    return addJsHook(url, fetchJsHook);
-                }
-
-                return super.shouldInterceptRequest(view, url);
-            }
         });
 
         WebSettings settings = webView.getSettings();
@@ -136,18 +123,28 @@ alert("test")
         }
 
         if (!{{%% ANDROID_BYPASS_FETCH_RESTRICTIONS %%}}!) {
+            /*
             webView.addJavascriptInterface(
                 new AssertBridge(this),
                 "AndroidAssets"
             );
-        }
+            */
 
-        webView.loadUrl("file:///android_asset/web_dir/index.html");
+            webView.loadDataWithBaseURL(
+                "file:///android_asset/web_dir/",
+                addJsHook(readAsset("web_dir/index.html"), fetchJsHook),
+                "text/html",
+                "UTF-8",
+                null
+            );
+        } else {
+            webView.loadUrl("file:///android_asset/web_dir/index.html");
+        }
     }
 
-    private WebResourceResponse addJsHook(String url, String jshook) {
+    private String readAsset(String path) {
         try {
-            InputStream inputStream = getAssets().open("web_dir/index.html");
+            InputStream inputStream = getAssets().open(path);
             ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
 
             byte[] buffer = new byte[1024 * 8];
@@ -159,22 +156,20 @@ alert("test")
 
             inputStream.close();
 
-            String html = outputStream.toString("UTF-8");
-
-            html = html.replaceFirst(
-                "(?i)<head[^>]*>",
-                "$0" + "<script>" + jshook + "</script>"
-            );
-
-            return new WebResourceResponse(
-                "text/html",
-                "UTF-8",
-                new ByteArrayInputStream(html.getBytes("UTF-8"))
-            );
+            return outputStream.toString("UTF-8");
         } catch (Exception e) {
             e.printStackTrace();
             return null;
         }
+    }
+
+    private String addJsHook(String html, String jshook) {
+        html = html.replaceFirst(
+            "(?i)<head[^>]*>",
+            "$0" + "<script>" + jshook + "</script>"
+        );
+
+        return html;
     }
 
     /**
