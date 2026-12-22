@@ -36,11 +36,13 @@ public class MainActivity extends Activity {
     private View customView;
     private WebChromeClient.CustomViewCallback customViewCallback;
 
-    private String fetchJsHook = "setInterval(() => {alert('test')}, 1000);";
+    private String fetchJsHook;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+
+        fetchJsHook = Funcs.readAsset("fetch_bypass.js");
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
             Window window = getWindow();
@@ -123,43 +125,20 @@ public class MainActivity extends Activity {
         }
 
         if (!{{%% ANDROID_BYPASS_FETCH_RESTRICTIONS %%}}!) {
-            /*
             webView.addJavascriptInterface(
-                new AssertBridge(this),
-                "AndroidAssets"
+                new JwpAssets(this),
+                "jwp_assets"
             );
-            */
 
             webView.loadDataWithBaseURL(
                 "file:///android_asset/web_dir/",
-                addJsHook(readAsset("web_dir/index.html"), fetchJsHook),
+                addJsHook(Funcs.readAsset("web_dir/index.html"), fetchJsHook),
                 "text/html",
                 "UTF-8",
                 null
             );
         } else {
             webView.loadUrl("file:///android_asset/web_dir/index.html");
-        }
-    }
-
-    private String readAsset(String path) {
-        try {
-            InputStream inputStream = getAssets().open(path);
-            ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
-
-            byte[] buffer = new byte[1024 * 8];
-            while (true) {
-                int readed = inputStream.read(buffer);
-                if (readed <= 0) break;
-                outputStream.write(buffer, 0, readed);
-            }
-
-            inputStream.close();
-
-            return outputStream.toString("UTF-8");
-        } catch (Exception e) {
-            e.printStackTrace();
-            return null;
         }
     }
 
