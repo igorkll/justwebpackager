@@ -1,9 +1,15 @@
+package com.justwebpackager.example;
+
+import android.content.Context;
+import java.io.ByteArrayOutputStream;
+import java.io.InputStream;
+
 public class Funcs {
     private static int buffer_size = 1024 * 8;
 
-    public static String readAsset(String path) {
+    public static String readAsset(Context context, String path) {
         try {
-            InputStream inputStream = getAssets().open(path);
+            InputStream inputStream = context.getAssets().open(path);
             ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
 
             byte[] buffer = new byte[buffer_size];
@@ -22,9 +28,9 @@ public class Funcs {
         }
     }
 
-    public static byte[] readAssetBytes(String path) {
+    public static byte[] readAssetBytes(Context context, String path) {
         try {
-            InputStream inputStream = getAssets().open(path);
+            InputStream inputStream = context.getAssets().open(path);
             ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
 
             byte[] buffer = new byte[buffer_size];
@@ -36,7 +42,7 @@ public class Funcs {
 
             inputStream.close();
 
-            return outputStream.toBytesArray();
+            return outputStream.toByteArray();
         } catch (Exception e) {
             e.printStackTrace();
             return null;

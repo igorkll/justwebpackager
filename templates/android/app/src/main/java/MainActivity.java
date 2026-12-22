@@ -42,7 +42,7 @@ public class MainActivity extends Activity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        fetchJsHook = Funcs.readAsset("fetch_bypass.js");
+        fetchJsHook = Funcs.readAsset(this, "fetch_bypass.js");
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
             Window window = getWindow();
@@ -132,7 +132,7 @@ public class MainActivity extends Activity {
 
             webView.loadDataWithBaseURL(
                 "file:///android_asset/web_dir/",
-                addJsHook(Funcs.readAsset("web_dir/index.html"), fetchJsHook),
+                addJsHook(Funcs.readAsset(this, "web_dir/index.html"), fetchJsHook),
                 "text/html",
                 "UTF-8",
                 null
