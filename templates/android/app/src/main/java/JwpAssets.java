@@ -1,4 +1,4 @@
-package com.justwebpackager.example;
+package !{{%% PACKAGE_ID %%}}!;
 
 import android.content.Context;
 import android.webkit.JavascriptInterface;
